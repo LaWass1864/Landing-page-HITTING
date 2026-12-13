@@ -401,6 +401,268 @@
       line-height: 1.8;
     }
 
+    /* Events Section (cachée tant qu'aucun événement n'est chargé) */
+    .events[hidden] {
+      display: none;
+    }
+
+    .events {
+      padding: 100px 0;
+      background: #f9f9f9;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    .events h2 {
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      text-align: center;
+      color: #1a1a1a;
+    }
+
+    .events-intro {
+      font-size: 20px;
+      color: #666;
+      text-align: center;
+      margin-bottom: 48px;
+      line-height: 1.8;
+    }
+
+    .events-track {
+      position: relative;
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 4px;
+      scroll-behavior: smooth;
+      overscroll-behavior-x: contain;
+      padding: 8px 4px 24px;
+      scrollbar-width: none;
+    }
+
+    .events-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .events-track:focus-visible {
+      outline: 3px solid #d32f2f;
+      outline-offset: 4px;
+      border-radius: 16px;
+    }
+
+    .event-card {
+      flex: 0 0 calc((100% - 48px) / 3);
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #e5e5e5;
+      border-radius: 16px;
+      background: #ffffff;
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .event-card:hover {
+      border-color: #d32f2f;
+      box-shadow: 0 20px 50px rgba(211, 47, 47, 0.1);
+    }
+
+    .event-poster {
+      aspect-ratio: 3 / 4;
+      background: #f0f0f0;
+      overflow: hidden;
+    }
+
+    .event-poster img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .event-poster-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #d32f2f, #ff6b6b);
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .event-poster-placeholder span:first-child {
+      font-size: 56px;
+    }
+
+    .event-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 24px;
+    }
+
+    .event-date {
+      color: #d32f2f;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .event-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #1a1a1a;
+    }
+
+    .event-meta {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    .event-price {
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 6px 14px;
+      background: rgba(211, 47, 47, 0.1);
+      border: 1px solid rgba(211, 47, 47, 0.3);
+      border-radius: 24px;
+      color: #d32f2f;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .events-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .events-controls[hidden] {
+      display: none;
+    }
+
+    .events-arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid #1a1a1a;
+      background: #ffffff;
+      color: #1a1a1a;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .events-arrow:hover:not(:disabled) {
+      background: #1a1a1a;
+      color: #ffffff;
+    }
+
+    .events-arrow:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .events-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    /* Zone de clic de 24px autour d'un point de 10px */
+    .events-dot {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .events-dot::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cccccc;
+      transition: all 0.2s;
+    }
+
+    .events-dot[aria-current="true"]::before {
+      width: 24px;
+      border-radius: 5px;
+      background: #d32f2f;
+    }
+
+    .events-arrow:focus-visible,
+    .events-dot:focus-visible {
+      outline: 3px solid #d32f2f;
+      outline-offset: 2px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .event-card {
+        flex-basis: calc((100% - 24px) / 2);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .events {
+        padding: 72px 0;
+      }
+
+      .events h2 {
+        font-size: 32px;
+      }
+
+      .events-intro {
+        font-size: 16px;
+        margin-bottom: 32px;
+      }
+
+      .events-track {
+        gap: 16px;
+      }
+
+      /* La carte suivante dépasse : on voit qu'on peut faire glisser */
+      .event-card {
+        flex-basis: 82%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .events-track {
+        scroll-behavior: auto;
+      }
+    }
+
     /* Footer */
     footer {
       padding: 48px 0;
@@ -500,6 +762,30 @@
       </div>
     </div>
   </header>
+
+  <!-- Rempli par le script en bas de page ; reste caché si la liste est vide ou indisponible -->
+  <section class="events" id="evenements" hidden>
+    <div class="container">
+      <h2 data-lang="fr">Prochains événements</h2>
+      <h2 data-lang="en" style="display: none;">Upcoming events</h2>
+
+      <p class="events-intro" data-lang="fr">Les prochains galas des clubs de la communauté HITTING.</p>
+      <p class="events-intro" data-lang="en" style="display: none;">Upcoming galas from HITTING community clubs.</p>
+
+      <div class="events-carousel" role="region" aria-roledescription="carrousel" aria-label="Prochains événements">
+        <div class="events-track" id="events-track" tabindex="0"
+             aria-label="Événements : flèches gauche et droite pour faire défiler"></div>
+
+        <div class="events-controls" hidden>
+          <button type="button" class="events-arrow" data-dir="-1" aria-controls="events-track" aria-label="Événement précédent">←</button>
+          <div class="events-dots" role="group" aria-label="Choisir un événement"></div>
+          <button type="button" class="events-arrow" data-dir="1" aria-controls="events-track" aria-label="Événement suivant">→</button>
+        </div>
+
+        <p class="visually-hidden" aria-live="polite" id="events-status"></p>
+      </div>
+    </div>
+  </section>
 
   <section class="hero container">
     <div class="hero-content">
@@ -680,6 +966,188 @@
         enBtn.click();
       }
     });
+  </script>
+
+  <script>
+    // ===== Prochains événements =====
+    // Les URL d'affiches expirent au bout de quelques heures : elles ne sont ni
+    // stockées (pas de localStorage) ni mises en cache (fetch en no-store).
+    (function () {
+      const API_URL = 'https://europe-west9-hitting-23de9.cloudfunctions.net/getEvenementsPublics';
+      const DELAI_MAX_MS = 8000;
+
+      const section = document.getElementById('evenements');
+      const track = document.getElementById('events-track');
+      const controls = section.querySelector('.events-controls');
+      const dotsBox = section.querySelector('.events-dots');
+      const [prevBtn, nextBtn] = section.querySelectorAll('.events-arrow');
+      const status = document.getElementById('events-status');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const formatJour = new Intl.DateTimeFormat('fr-FR', {
+        timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+      });
+      const formatHeure = new Intl.DateTimeFormat('fr-FR', {
+        timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit',
+      });
+      const formatPrix = new Intl.NumberFormat('fr-FR', {
+        style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2,
+      });
+
+      function formaterDate(iso) {
+        const d = new Date(iso);
+        return formatJour.format(d) + ' · ' + formatHeure.format(d).replace(':', 'h');
+      }
+
+      // Pas de champ « ville » dans les données : on prend le nom après un code postal
+      // s'il y en a un, sinon la dernière ligne de l'adresse.
+      function extraireVille(adresse) {
+        const texte = String(adresse || '').trim();
+        if (!texte) return '';
+        const cp = texte.match(/\b\d{5}\s+([^\n,]+)/);
+        if (cp) return cp[1].trim();
+        const lignes = texte.split('\n').map((l) => l.trim()).filter(Boolean);
+        return lignes[lignes.length - 1];
+      }
+
+      function el(tag, className, texte) {
+        const n = document.createElement(tag);
+        if (className) n.className = className;
+        if (texte) n.textContent = texte;
+        return n;
+      }
+
+      function visuelDeRemplacement() {
+        const box = el('div', 'event-poster-placeholder');
+        box.setAttribute('aria-hidden', 'true');
+        box.append(el('span', '', '🥊'), el('span', '', 'HITTING'));
+        return box;
+      }
+
+      function creerCarte(evt, index, total) {
+        const carte = el('article', 'event-card');
+        carte.setAttribute('role', 'group');
+        carte.setAttribute('aria-roledescription', 'événement');
+        carte.setAttribute('aria-label', (index + 1) + ' sur ' + total + ' : ' + evt.nom);
+
+        const poster = el('div', 'event-poster');
+        if (typeof evt.affiche === 'string' && evt.affiche.startsWith('https://')) {
+          const img = document.createElement('img');
+          img.src = evt.affiche;
+          img.alt = 'Affiche de ' + evt.nom;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.referrerPolicy = 'no-referrer';
+          img.width = 600;
+          img.height = 800;
+          // URL expirée ou image cassée : visuel de remplacement
+          img.addEventListener('error', () => img.replaceWith(visuelDeRemplacement()), { once: true });
+          poster.append(img);
+        } else {
+          poster.append(visuelDeRemplacement());
+        }
+
+        const corps = el('div', 'event-body');
+        const date = el('time', 'event-date', formaterDate(evt.date));
+        date.dateTime = evt.date;
+        corps.append(date, el('h3', '', evt.nom));
+
+        const ville = extraireVille(evt.adresse);
+        if (ville) corps.append(el('p', 'event-meta', '📍 ' + ville));
+        if (evt.club) corps.append(el('p', 'event-meta', 'Organisé par ' + evt.club));
+        if (typeof evt.prix === 'number' && evt.prix >= 0) {
+          corps.append(el('p', 'event-price', evt.prix === 0 ? 'Entrée gratuite' : 'Entrée : ' + formatPrix.format(evt.prix)));
+        }
+
+        carte.append(poster, corps);
+        return carte;
+      }
+
+      // ── Navigation ──
+      let cartes = [];
+      let dots = [];
+
+      function indexCourant() {
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (track.scrollLeft >= maxScroll - 2) return cartes.length - 1;
+        let meilleur = 0;
+        cartes.forEach((c, i) => {
+          if (Math.abs(c.offsetLeft - 4 - track.scrollLeft) < Math.abs(cartes[meilleur].offsetLeft - 4 - track.scrollLeft)) meilleur = i;
+        });
+        return meilleur;
+      }
+
+      function majControles() {
+        const deborde = track.scrollWidth > track.clientWidth + 2;
+        controls.hidden = !deborde;
+        const i = indexCourant();
+        // Un bouton désactivé perd le focus : on le passe à l'autre flèche
+        // pour que l'utilisateur au clavier ne soit pas renvoyé en haut de page.
+        const focusAvant = document.activeElement;
+        prevBtn.disabled = track.scrollLeft <= 2;
+        nextBtn.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+        if (focusAvant === nextBtn && nextBtn.disabled && !prevBtn.disabled) prevBtn.focus();
+        if (focusAvant === prevBtn && prevBtn.disabled && !nextBtn.disabled) nextBtn.focus();
+        dots.forEach((d, j) => d.setAttribute('aria-current', j === i ? 'true' : 'false'));
+      }
+
+      function allerA(i, annoncer) {
+        i = Math.max(0, Math.min(cartes.length - 1, i));
+        track.scrollTo({ left: cartes[i].offsetLeft - 4, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        if (annoncer) status.textContent = 'Événement ' + (i + 1) + ' sur ' + cartes.length + ' : ' + cartes[i].querySelector('h3').textContent;
+      }
+
+      function initialiserNavigation() {
+        cartes.forEach((c, i) => {
+          const dot = el('button', 'events-dot');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', 'Événement ' + (i + 1) + ' : ' + c.querySelector('h3').textContent);
+          dot.setAttribute('aria-controls', 'events-track');
+          dot.addEventListener('click', () => allerA(i, true));
+          dotsBox.append(dot);
+          dots.push(dot);
+        });
+
+        prevBtn.addEventListener('click', () => allerA(indexCourant() - 1, true));
+        nextBtn.addEventListener('click', () => allerA(indexCourant() + 1, true));
+
+        track.addEventListener('keydown', (e) => {
+          const cible = { ArrowLeft: indexCourant() - 1, ArrowRight: indexCourant() + 1, Home: 0, End: cartes.length - 1 }[e.key];
+          if (cible === undefined) return;
+          e.preventDefault();
+          allerA(cible, true);
+        });
+
+        let enAttente = false;
+        const planifier = () => {
+          if (enAttente) return;
+          enAttente = true;
+          requestAnimationFrame(() => { enAttente = false; majControles(); });
+        };
+        track.addEventListener('scroll', planifier, { passive: true });
+        window.addEventListener('resize', planifier);
+        majControles();
+      }
+
+      // ── Chargement ──
+      const abandon = new AbortController();
+      const minuteur = setTimeout(() => abandon.abort(), DELAI_MAX_MS);
+
+      fetch(API_URL, { cache: 'no-store', credentials: 'omit', signal: abandon.signal })
+        .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then((data) => {
+          const liste = (Array.isArray(data && data.evenements) ? data.evenements : [])
+            .filter((e) => e && typeof e.nom === 'string' && e.nom && !isNaN(Date.parse(e.date)));
+          if (!liste.length) return; // rien à montrer : la section reste cachée
+
+          cartes = liste.map((evt, i) => creerCarte(evt, i, liste.length));
+          track.append(...cartes);
+          section.hidden = false;
+          initialiserNavigation();
+        })
+        .catch(() => { /* fonction indisponible : la section reste cachée */ })
+        .finally(() => clearTimeout(minuteur));
+    })();
   </script>
 </body>
 </html>
